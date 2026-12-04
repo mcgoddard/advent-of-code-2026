@@ -1,3 +1,6 @@
-pub fn part2(_lines: &[String]) -> String {
-  "0".to_string()
+use super::common::min_groups;
+
+pub fn part2(lines: &[String]) -> String {
+  let barcode = lines.join("");
+  min_groups(&barcode).to_string()
 }

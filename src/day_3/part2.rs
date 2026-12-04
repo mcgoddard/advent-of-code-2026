@@ -2,8 +2,8 @@ use std::{cmp::min, collections::HashSet};
 
 const TREE: char = '#';
 
-pub fn part2(_lines: &[String]) -> String {
-  let grid = _lines.iter().map(|line| line.chars().collect::<Vec<char>>()).collect::<Vec<Vec<char>>>();
+pub fn part2(lines: &[String]) -> String {
+  let grid = lines.iter().map(|line| line.chars().collect::<Vec<char>>()).collect::<Vec<Vec<char>>>();
   let mut found_squares = HashSet::new();
   for y1 in 0..grid.len() {
     for x1 in 0..grid[y1].len() {
