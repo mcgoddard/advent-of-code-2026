@@ -1,9 +1,21 @@
-use std::fmt;
+use std::{fmt, ops::Index};
 
 #[derive(Debug, Clone)]
 pub struct Point {
   pub x: i64,
   pub y: i64,
+}
+
+impl Index<usize> for Point {
+    type Output = i64;
+
+    fn index(&self, i: usize) -> &Self::Output {
+        match i {
+            0 => &self.x,
+            1 => &self.y,
+            _ => panic!("Point index out of range"),
+        }
+    }
 }
 
 impl fmt::Display for Point {

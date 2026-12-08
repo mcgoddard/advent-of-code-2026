@@ -21,28 +21,28 @@ pub fn part2(lines: &[String]) -> String {
       _ => {}
     }
   });
+  let x_solution = solve(&instructions, &constants, 0);
+  let y_solution = solve(&instructions, &constants, 1);
+  format!("{},{}", x_solution, y_solution)
+}
+
+fn solve(instructions: &Vec<(String, Instruction)>, constants: &HashMap<&String, Real>, index: usize) -> i64 {
   // The faffing with Real below is because some of the Between commands resolve to non-integer values and I CBA trying to resolve only the relevant instructions
-  let x_solver = Solver::new();
-  for (s, instruction) in instructions.clone() {
+  let solver = Solver::new();
+  for (s, instruction) in instructions {
     match instruction {
-      Instruction::IsAt(p) => { x_solver.assert(&constants[&s].eq(Real::from_int(&Int::from_i64(p.x)))); },
-      Instruction::IsBetween(o1, o2) => { x_solver.assert((&constants[&s] * Real::from_int(&Int::from_i64(2))).eq(&constants[&o1] + &constants[&o2])) },
-      Instruction::IsFrom(p, o) => { x_solver.assert((&constants[&s]).eq(&constants[&o] + Real::from_int(&Int::from_i64(p.x)))) }
+      Instruction::IsAt(p) => { solver.assert(&constants[&s].eq(Real::from_int(&Int::from_i64(p[index])))); },
+      Instruction::IsBetween(o1, o2) => { solver.assert((&constants[&s] * Real::from_int(&Int::from_i64(2))).eq(&constants[&o1] + &constants[&o2])) },
+      Instruction::IsFrom(p, o) => { solver.assert((&constants[&s]).eq(&constants[&o] + Real::from_int(&Int::from_i64(p[index])))) }
     }
   }
-  let x_solution = x_solver.check_and_get_model(&constants[&"X".to_string()], false).expect("No solution found for x coordinate!");
-  let y_solver = Solver::new();
-  for (s, instruction) in instructions.clone() {
-    match instruction {
-      Instruction::IsAt(p) => { y_solver.assert(&constants[&s].eq(Real::from_int(&Int::from_i64(p.y)))); },
-      Instruction::IsBetween(o1, o2) => { y_solver.assert((&constants[&s] * Real::from_int(&Int::from_i64(2))).eq(&constants[&o1] + &constants[&o2])) },
-      Instruction::IsFrom(p, o) => { y_solver.assert((&constants[&s]).eq(&constants[&o] + Real::from_int(&Int::from_i64(p.y)))) }
-    }
-  }
-  let y_solution = y_solver.check_and_get_model(&constants[&"X".to_string()], false).expect("No solution found for y coordinate (although this shouldn't happen because we found x ok)!");
-  let to_int = |r: Real| match r.as_rational() {
+  let solution = solver.check_and_get_model(&constants[&"X".to_string()], false).expect("No solution found for x coordinate!");
+  to_int(solution)
+}
+
+fn to_int(r: Real) -> i64 {
+  match r.as_rational() {
     Some((n, 1)) => n,
     other => panic!("Expected an integer coordinate, got {:?}", other),
-  };
-  format!("{},{}", to_int(x_solution), to_int(y_solution))
+  }
 }
