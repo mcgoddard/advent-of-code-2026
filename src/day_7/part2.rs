@@ -25,18 +25,18 @@ pub fn part2(lines: &[String]) -> String {
   let x_solver = Solver::new();
   for (s, instruction) in instructions.clone() {
     match instruction {
-      Instruction::IsAt(p) => { x_solver.assert(&constants[&s].eq(Real::from_int(&Int::from_i64(p.x as i64)))); },
+      Instruction::IsAt(p) => { x_solver.assert(&constants[&s].eq(Real::from_int(&Int::from_i64(p.x)))); },
       Instruction::IsBetween(o1, o2) => { x_solver.assert((&constants[&s] * Real::from_int(&Int::from_i64(2))).eq(&constants[&o1] + &constants[&o2])) },
-      Instruction::IsFrom(p, o) => { x_solver.assert((&constants[&s]).eq(&constants[&o] + Real::from_int(&Int::from_i64(p.x as i64)))) }
+      Instruction::IsFrom(p, o) => { x_solver.assert((&constants[&s]).eq(&constants[&o] + Real::from_int(&Int::from_i64(p.x)))) }
     }
   }
   let x_solution = x_solver.check_and_get_model(&constants[&"X".to_string()], false).expect("No solution found for x coordinate!");
   let y_solver = Solver::new();
   for (s, instruction) in instructions.clone() {
     match instruction {
-      Instruction::IsAt(p) => { y_solver.assert(&constants[&s].eq(Real::from_int(&Int::from_i64(p.y as i64)))); },
+      Instruction::IsAt(p) => { y_solver.assert(&constants[&s].eq(Real::from_int(&Int::from_i64(p.y)))); },
       Instruction::IsBetween(o1, o2) => { y_solver.assert((&constants[&s] * Real::from_int(&Int::from_i64(2))).eq(&constants[&o1] + &constants[&o2])) },
-      Instruction::IsFrom(p, o) => { y_solver.assert((&constants[&s]).eq(&constants[&o] + Real::from_int(&Int::from_i64(p.y as i64)))) }
+      Instruction::IsFrom(p, o) => { y_solver.assert((&constants[&s]).eq(&constants[&o] + Real::from_int(&Int::from_i64(p.y)))) }
     }
   }
   let y_solution = y_solver.check_and_get_model(&constants[&"X".to_string()], false).expect("No solution found for y coordinate (although this shouldn't happen because we found x ok)!");
